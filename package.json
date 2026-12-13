@@ -1,0 +1,77 @@
+{
+  "name": "feedkeeping",
+  "version": "1.0.0",
+  "description": "Official Node.js and TypeScript client for the Feedkeeping API: publish video, images and text to TikTok, Instagram, YouTube, LinkedIn, X, Threads and more with one request.",
+  "license": "MIT",
+  "author": "Visian Systems Ltd <support@feedkeeping.com>",
+  "homepage": "https://feedkeeping.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/visiansystems/feedkeeping-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/visiansystems/feedkeeping-node/issues",
+    "email": "support@feedkeeping.com"
+  },
+  "keywords": [
+    "feedkeeping",
+    "social-media",
+    "social-media-api",
+    "posting-api",
+    "scheduler",
+    "tiktok",
+    "instagram",
+    "youtube",
+    "linkedin",
+    "twitter",
+    "x",
+    "threads",
+    "bluesky",
+    "facebook",
+    "pinterest",
+    "mastodon",
+    "discord",
+    "sdk",
+    "api-client"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "generate:options": "node scripts/generate-options.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
